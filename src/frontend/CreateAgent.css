@@ -1,0 +1,418 @@
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Create Agent Container */
+.create-agent-container {
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+/* Animated Background */
+.create-agent-animated-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  border-radius: 16px;
+}
+
+.create-floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(255, 215, 0, 0.08), rgba(255, 165, 0, 0.04));
+  backdrop-filter: blur(1px);
+  animation: createFloat 6s ease-in-out infinite;
+}
+
+.create-floating-orb:nth-child(1) {
+  width: 60px;
+  height: 60px;
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.create-floating-orb:nth-child(2) {
+  width: 40px;
+  height: 40px;
+  top: 60%;
+  right: 20%;
+  animation-delay: -2s;
+}
+
+.create-floating-orb:nth-child(3) {
+  width: 50px;
+  height: 50px;
+  bottom: 30%;
+  left: 70%;
+  animation-delay: -4s;
+}
+
+.create-geometric-shape {
+  position: absolute;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  animation: createRotate 12s linear infinite;
+}
+
+.create-geometric-shape:nth-child(4) {
+  width: 25px;
+  height: 25px;
+  top: 15%;
+  right: 15%;
+  transform: rotate(45deg);
+}
+
+.create-geometric-shape:nth-child(5) {
+  width: 20px;
+  height: 20px;
+  bottom: 20%;
+  left: 20%;
+  border-radius: 50%;
+  animation-duration: 8s;
+}
+
+.create-particle {
+  position: absolute;
+  width: 1.5px;
+  height: 1.5px;
+  background: rgba(255, 215, 0, 0.5);
+  border-radius: 50%;
+  animation: createParticleFloat 8s ease-in-out infinite;
+}
+
+@keyframes createFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.2;
+  }
+  33% {
+    transform: translateY(-15px) translateX(8px) scale(1.05);
+    opacity: 0.4;
+  }
+  66% {
+    transform: translateY(8px) translateX(-10px) scale(0.95);
+    opacity: 0.3;
+  }
+}
+
+@keyframes createRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes createParticleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-60px);
+    opacity: 1;
+  }
+}
+
+/* Content */
+.create-agent-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Header */
+.create-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.create-agent-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+}
+
+.create-agent-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+/* Form Styling */
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: rgba(15, 15, 15, 0.9);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.8),
+    0 0 25px rgba(255, 215, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.inline-form:hover {
+  border-color: rgba(255, 215, 0, 0.4);
+  box-shadow: 
+    0 20px 45px rgba(0, 0, 0, 0.9),
+    0 0 35px rgba(255, 215, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.inline-form.form-clicked {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 165, 0, 0.08));
+  border-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.9),
+    0 0 45px rgba(255, 215, 0, 0.25),
+    inset 0 0 20px rgba(255, 215, 0, 0.08);
+}
+
+.inline-form.form-processing {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(59, 130, 246, 0.2);
+}
+
+.inline-form.form-success {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(22, 163, 74, 0.05));
+  border-color: rgba(34, 197, 94, 0.4);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(34, 197, 94, 0.2);
+}
+
+.inline-form.form-error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05));
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(239, 68, 68, 0.2);
+}
+
+@media (min-width: 640px) {
+  .inline-form {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+/* Input Groups */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.inline-form input {
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.inline-form input::placeholder {
+  color: #888888;
+}
+
+.inline-form input:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.inline-form input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffd700;
+  pointer-events: none;
+}
+
+.input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Create Button */
+.create-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  color: #000000;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  min-width: 140px;
+  white-space: nowrap;
+}
+
+.create-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.create-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffed4e, #ffd700);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.create-button:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.create-button:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.create-button.loading {
+  background: linear-gradient(135deg, #94a3b8, #64748b);
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Messages */
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Click Ripple Effect */
+@keyframes formRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.form-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.5), transparent);
+  pointer-events: none;
+  animation: formRipple 0.5s ease-out forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .create-agent-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+  
+  .inline-form {
+    padding: 20px;
+    gap: 14px;
+  }
+  
+  .create-button {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .input-group {
+    width: 100%;
+  }
+}
